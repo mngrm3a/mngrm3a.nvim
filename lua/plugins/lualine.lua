@@ -9,7 +9,7 @@ return {
             lualine_b = { "branch", "diff" },
             lualine_c = { "filename" },
             lualine_x = { "searchcount", "selectioncount", "diagnostics" },
-            lualine_y = { "encoding", "fileformat", "filetype" },
+            lualine_y = { "lsp_status", "filetype", "encoding",  "fileformat" },
             lualine_z = { "location", "progress" }
         },
         inactive_sections = {
