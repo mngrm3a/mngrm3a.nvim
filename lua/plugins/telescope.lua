@@ -19,8 +19,9 @@ return {
     config = function(_, opts)
         local telescope = require("telescope")
         telescope.setup(opts)
-        telescope.load_extension("fzf")
-        telescope.load_extension("ui-select")
+        for _, extension in ipairs({ "fzf", "ui-select", "notify" }) do
+            telescope.load_extension(extension)
+        end
     end,
     keys = function()
         local tb = require("telescope.builtin")
