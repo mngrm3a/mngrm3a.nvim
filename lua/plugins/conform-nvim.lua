@@ -6,14 +6,15 @@ return {
             timeout_ms = 500,
         },
         formatters_by_ft = {
+            go = { "goimports", "gofmt" },
             python = { "ruff_format" },
-            javascript = { "prettier" },
             typescript = { "prettier" },
-            javascriptreact = { "prettier" },
+            javascript = { "prettier" },
             typescriptreact = { "prettier" },
+            javascriptreact = { "prettier" },
+            json = { "prettier" },
             css = { "prettier" },
             html = { "prettier" },
-            go = { "goimports", "gofmt" },
         },
         format_on_save = {
             timeout_ms = 500,
