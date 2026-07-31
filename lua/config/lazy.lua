@@ -123,13 +123,15 @@ require("lazy").setup({
     spec = {
         { import = "plugins" },
     },
-    install = { colorscheme = { theme.bg() } },
+    install = { colorscheme = { theme.vim() } },
     checker = { enabled = true },
 })
 
+-- set the theme
 vim.api.nvim_create_autocmd("OptionSet", {
     pattern = "background",
-    callback = theme.refresh
+    callback = function()
+        vim.cmd.colorscheme(theme.vim())
+    end
 })
-
-theme.refresh()
+vim.cmd.colorscheme(theme.vim())

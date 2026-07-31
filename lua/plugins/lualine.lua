@@ -1,15 +1,18 @@
-local theme = require("config.theme")
-
 return {
     'nvim-lualine/lualine.nvim',
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     opts = {
+        options = {
+            theme = function()
+                return require("config.theme").lualine()
+            end
+        },
         sections = {
             lualine_a = { "mode" },
             lualine_b = { "branch", "diff" },
             lualine_c = { "filename" },
             lualine_x = { "searchcount", "selectioncount", "diagnostics" },
-            lualine_y = { "lsp_status", "filetype", "encoding",  "fileformat" },
+            lualine_y = { "lsp_status", "filetype", "encoding", "fileformat" },
             lualine_z = { "location", "progress" }
         },
         inactive_sections = {
