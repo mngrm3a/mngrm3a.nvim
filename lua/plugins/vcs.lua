@@ -16,6 +16,22 @@ local function prev_hunk_or_change()
     end
 end
 
+---@param all boolean? Whether to gather quickfix items from all files
+local function mk_set_qflist_and_display(all)
+    return function()
+        require("gitsigns").setqflist(
+            all and "all" or 0,
+            { use_location_list = true, open = false },
+            function(err)
+                if err then
+                    vim.notify(vim.inspect(err), vim.log.levels.ERROR)
+                    return
+                end
+                require("telescope.builtin").loclist()
+            end)
+    end
+end
+
 return {
     {
         "lewis6991/gitsigns.nvim",
@@ -43,14 +59,14 @@ return {
                 map('n', '<leader>gP', gitsigns.preview_hunk_inline, { desc = 'Preview hunk inline' })
                 map('n', '<leader>gS', gitsigns.stage_buffer, { desc = 'Stage buffer' })
                 map('n', '<leader>gR', gitsigns.reset_buffer, { desc = 'Reset buffer' })
-                map('n', '<leader>gd', gitsigns.diffthis, { desc = 'Diff this' })
-                map('n', '<leader>gD', function() gitsigns.diffthis('~') end, { desc = 'Diff this' })
+                map('n', '<leader>gd', function() vim.cmd("DiffviewOpen HEAD %") end, { desc = 'Diff this' })
                 map('n', '<leader>gw', gitsigns.toggle_word_diff, { desc = 'Toggle word diff' })
-                map('n', '<leader>gq', gitsigns.setqflist, { desc = 'Quickfix list' })
-                map('n', '<leader>gQ', function() gitsigns.setqflist('all') end, { desc = 'Quickfix list (all)' })
+                map('n', '<leader>gq', mk_set_qflist_and_display(false), { desc = 'Show changes (Buffer)' })
+                map('n', '<leader>gQ', mk_set_qflist_and_display(true), { desc = 'Show changes (Repository)' })
                 map('n', '<leader>gb', function() gitsigns.blame_line { full = true } end, { desc = 'Blame line' })
                 map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Toggle blame line' })
                 map('n', '<leader>gt', gitsigns.toggle_signs, { desc = 'Toggle signs' })
+                map('n', '<leader>gh', function() vim.cmd("DiffviewFileHistory %") end, { desc = 'Show file history' })
 
                 -- Text object
                 map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Text object' })
