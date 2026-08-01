@@ -8,16 +8,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.keymap.set(mode, l, r, opts)
         end
 
-        map('n', '<leader>ld', vim.lsp.buf.definition, 'Definition')
-        map('n', '<leader>lD', vim.lsp.buf.declaration, 'Declaration')
-        map('n', '<leader>lt', vim.lsp.buf.type_definition, 'Type Definition')
-        map('n', '<leader>li', vim.lsp.buf.implementation, 'Implementation')
-        map('n', '<leader>lr', vim.lsp.buf.references, 'References')
-        map('n', '<leader>ln', vim.lsp.buf.rename, 'Rename')
-        map('n', '<leader>la', vim.lsp.buf.code_action, 'Code Action')
-        map('n', '<leader>ls', vim.lsp.buf.signature_help, 'Signature Help')
-        map('n', '<leader>le', vim.diagnostic.open_float, 'Show Diagnostics')
-        map('n', '<leader>lq', vim.diagnostic.setloclist, 'Loclist Diagnostics')
+        map('n', '<leader>ld', vim.lsp.buf.definition, 'Go to definition')
+        map('n', '<leader>lD', vim.lsp.buf.declaration, 'Go to declaration')
+        map('n', '<leader>lt', vim.lsp.buf.type_definition, 'Go to type definition')
+        map('n', '<leader>li', vim.lsp.buf.implementation, 'Go to implementation')
+        map('n', '<leader>lr', vim.lsp.buf.references, 'List references')
+        map('n', '<leader>ln', vim.lsp.buf.rename, 'Rename symbol')
+        map('n', '<leader>la', vim.lsp.buf.code_action, 'Code actions')
+        map('n', '<leader>ls', vim.lsp.buf.signature_help, 'Signature help')
+        map('n', '<leader>le', vim.diagnostic.open_float, 'Show diagnostics')
+        map('n', '<leader>lq', vim.diagnostic.setloclist, 'Diagnostics to loclist')
 
         -- Enable document highlighting if supported (using object-oriented method syntax)
         if client:supports_method("textDocument/documentHighlight", ev.buf) then

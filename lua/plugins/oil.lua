@@ -7,6 +7,6 @@ return {
         require("oil").setup()
     end,
     keys = {
-        { '<leader>tf', ':Oil<CR>', desc = 'File Manager' },
+        { '<leader>tf', ':Oil<CR>', desc = 'Open file manager' },
     }
 }

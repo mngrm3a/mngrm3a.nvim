@@ -13,10 +13,10 @@ return {
         },
     },
     keys = {
-        { '<C-t>q', '<cmd>tabclose<CR>',    desc = 'Close' },
-        { '<C-t>p', '<cmd>tabprevious<CR>', desc = 'Previous' },
-        { '<C-t>P', '<cmd>tabfirst<CR>',    desc = 'First' },
-        { '<C-t>n', '<cmd>tabnext<CR>',     desc = 'Next' },
-        { '<C-t>N', '<cmd>tablast<CR>',     desc = 'Last' },
+        { '<C-t>q', '<cmd>tabclose<CR>',    desc = 'Close tab' },
+        { '<C-t>p', '<cmd>tabprevious<CR>', desc = 'Previous tab' },
+        { '<C-t>P', '<cmd>tabfirst<CR>',    desc = 'First tab' },
+        { '<C-t>n', '<cmd>tabnext<CR>',     desc = 'Next tab' },
+        { '<C-t>N', '<cmd>tablast<CR>',     desc = 'Last tab' },
     }
 }
