@@ -46,6 +46,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 return {
     {
         'neovim/nvim-lspconfig',
+        event = { 'BufReadPre', 'BufNewFile' },
         config = function()
             vim.lsp.enable({
                 'bashls',

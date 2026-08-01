@@ -1,5 +1,6 @@
 return {
     'stevearc/conform.nvim',
+    event = { 'BufReadPre', 'BufNewFile' },
     opts = {
         default_format_opts = {
             lsp_format = 'prefer',
