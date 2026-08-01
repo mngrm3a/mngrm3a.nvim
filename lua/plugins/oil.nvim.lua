@@ -1,11 +1,13 @@
 return {
     'stevearc/oil.nvim',
-    dependencies = { { 'nvim-mini/mini.icons', opts = {} } },
-    -- dependencies = { "nvim-tree/nvim-web-devicons" }, -- use if you prefer nvim-web-devicons
+    dependencies = {
+        {
+            'nvim-mini/mini.icons',
+            opts = {}
+        }
+    },
     lazy = false,
-    config = function()
-        require('oil').setup()
-    end,
+    opts = {},
     keys = {
         { '<leader>tf', ':Oil<CR>', desc = 'Open file manager' },
     }

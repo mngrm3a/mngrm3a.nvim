@@ -1,16 +1,16 @@
 return {
     {
-        'rcarriga/nvim-notify',
-        opts = {
-            render = 'compact',
-            stages = 'fade'
-        }
-    },
-    {
         'folke/noice.nvim',
         event = 'VeryLazy',
         dependencies = {
             'MunifTanjim/nui.nvim',
+            {
+                'rcarriga/nvim-notify',
+                opts = {
+                    render = 'compact',
+                    stages = 'fade'
+                }
+            },
         },
         opts = {
             lsp = {
