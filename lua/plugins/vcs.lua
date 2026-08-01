@@ -63,7 +63,8 @@ return {
                 map('n', '<leader>gw', gitsigns.toggle_word_diff, { desc = 'Toggle word diff' })
                 map('n', '<leader>gq', mk_set_qflist_and_display(false), { desc = 'Show buffer changes' })
                 map('n', '<leader>gQ', mk_set_qflist_and_display(true), { desc = 'Show repo changes' })
-                map('n', '<leader>gb', function() gitsigns.blame_line { full = true } end, { desc = 'Blame current line' })
+                map('n', '<leader>gb', function() gitsigns.blame_line { full = true } end,
+                    { desc = 'Blame current line' })
                 map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Toggle line blame' })
                 map('n', '<leader>gt', gitsigns.toggle_signs, { desc = 'Toggle Git signs' })
                 map('n', '<leader>gh', function() vim.cmd('DiffviewFileHistory %') end, { desc = 'Show file history' })
