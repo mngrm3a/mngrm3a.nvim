@@ -1,11 +1,11 @@
 local palette = {
     vim = {
-        dark = "github_dark_dimmed",
-        light = "vscode",
+        dark = 'github_dark_dimmed',
+        light = 'vscode',
     },
     lualine = {
-        dark = "github_dark_dimmed",
-        light = "github_light",
+        dark = 'github_dark_dimmed',
+        light = 'github_light',
     }
 }
 

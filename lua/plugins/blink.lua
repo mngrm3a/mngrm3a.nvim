@@ -1,9 +1,9 @@
 local function select_prev_candidate()
-    require("blink.cmp").select_prev({ auto_insert = false, on_ghost_text = false })
+    require('blink.cmp').select_prev({ auto_insert = false, on_ghost_text = false })
 end
 
 local function select_next_candidate()
-    require("blink.cmp").select_next({ auto_insert = false, on_ghost_text = false })
+    require('blink.cmp').select_next({ auto_insert = false, on_ghost_text = false })
 end
 
 return {
@@ -23,7 +23,7 @@ return {
         cmdline = {
             completion = { menu = { auto_show = true } },
         },
-        fuzzy = { implementation = "prefer_rust_with_warning" },
+        fuzzy = { implementation = 'prefer_rust_with_warning' },
         completion = {
             keyword = { range = 'full' },
             accept = { auto_brackets = { enabled = true } },

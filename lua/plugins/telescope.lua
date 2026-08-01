@@ -11,25 +11,25 @@ return {
             layout_config = { width = 0.95, height = 0.95 },
         },
         extensions = {
-            ["ui-select"] = {
-                require("telescope.themes").get_dropdown {}
+            ['ui-select'] = {
+                require('telescope.themes').get_dropdown {}
             }
         }
     },
     config = function(_, opts)
-        local telescope = require("telescope")
+        local telescope = require('telescope')
         telescope.setup(opts)
-        for _, extension in ipairs({ "fzf", "ui-select", "notify" }) do
+        for _, extension in ipairs({ 'fzf', 'ui-select', 'notify' }) do
             telescope.load_extension(extension)
         end
     end,
     keys = function()
-        local tb = require("telescope.builtin")
+        local tb = require('telescope.builtin')
         return {
             { '<leader>ff', tb.git_files,             desc = 'Search Git-tracked files' },
             {
                 '<leader>fF',
-                function() tb.find_files({ find_command = { "fd", "--type", "f", "--no-ignore" } }) end,
+                function() tb.find_files({ find_command = { 'fd', '--type', 'f', '--no-ignore' } }) end,
                 desc = 'Find all files'
             },
             { '<leader>fb', tb.buffers,               desc = 'List open buffers' },

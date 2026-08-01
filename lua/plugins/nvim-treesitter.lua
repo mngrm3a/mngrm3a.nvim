@@ -1,23 +1,23 @@
 return {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
+    'nvim-treesitter/nvim-treesitter',
+    build = ':TSUpdate',
     opts = {
         ensure_installed = {
-            "bash",
-            "nix",
+            'bash',
+            'nix',
 
-            "go",
-            "lua",
-            "python",
+            'go',
+            'lua',
+            'python',
 
-            "vim",
-            "vimdoc",
+            'vim',
+            'vimdoc',
 
-            "markdown",
-            "markdown_inline",
-            "json",
-            "yaml",
-            "toml",
+            'markdown',
+            'markdown_inline',
+            'json',
+            'yaml',
+            'toml',
         },
         auto_install = true,
     },

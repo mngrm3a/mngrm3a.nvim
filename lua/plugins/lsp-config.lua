@@ -1,4 +1,4 @@
-vim.api.nvim_create_autocmd("LspAttach", {
+vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(ev)
         local client = vim.lsp.get_client_by_id(ev.data and ev.data.client_id or -1)
         if not client then return end
@@ -20,15 +20,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map('n', '<leader>lq', vim.diagnostic.setloclist, 'Diagnostics to loclist')
 
         -- Enable document highlighting if supported (using object-oriented method syntax)
-        if client:supports_method("textDocument/documentHighlight", ev.buf) then
-            local group = vim.api.nvim_create_augroup("lsp_highlight", { clear = false })
+        if client:supports_method('textDocument/documentHighlight', ev.buf) then
+            local group = vim.api.nvim_create_augroup('lsp_highlight', { clear = false })
             vim.api.nvim_clear_autocmds({ buffer = ev.buf, group = group })
-            vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+            vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
                 group = group,
                 buffer = ev.buf,
                 callback = vim.lsp.buf.document_highlight,
             })
-            vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+            vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
                 group = group,
                 buffer = ev.buf,
                 callback = vim.lsp.buf.clear_references,
@@ -36,33 +36,33 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end
 
         -- Enable CodeLens if supported
-        if client:supports_method("textDocument/codeLens", ev.buf) then
+        if client:supports_method('textDocument/codeLens', ev.buf) then
             vim.lsp.codelens.enable(true, { bufnr = ev.buf })
-            map("n", "<leader>ll", vim.lsp.codelens.run, "Run CodeLens")
+            map('n', '<leader>ll', vim.lsp.codelens.run, 'Run CodeLens')
         end
     end,
 })
 
 return {
     {
-        "neovim/nvim-lspconfig",
+        'neovim/nvim-lspconfig',
         config = function()
             vim.lsp.enable({
-                "bashls",
-                "nil_ls",
+                'bashls',
+                'nil_ls',
 
-                "jsonls",
-                "yamlls",
+                'jsonls',
+                'yamlls',
 
-                "gopls",
-                "basedpyright",
-                "oxlint",
-                "lua_ls",
+                'gopls',
+                'basedpyright',
+                'oxlint',
+                'lua_ls',
 
-                "html",
-                "ts_ls",
-                "cssls",
-                "tailwindcss",
+                'html',
+                'ts_ls',
+                'cssls',
+                'tailwindcss',
             })
         end,
     },
