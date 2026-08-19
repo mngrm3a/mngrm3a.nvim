@@ -57,13 +57,14 @@ return {
 
                 'gopls',
                 'basedpyright',
-                'oxlint',
+                -- 'oxlint',
+                'biome',
                 'lua_ls',
 
                 'html',
                 'ts_ls',
                 'cssls',
-                'tailwindcss',
+                -- 'tailwindcss',
             })
         end,
     },
