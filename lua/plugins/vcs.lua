@@ -88,12 +88,19 @@ return {
     },
     {
         'NeogitOrg/neogit',
+        cmd = 'Neogit',
         lazy = true,
         dependencies = {
             'sindrets/diffview.nvim',
             'nvim-telescope/telescope.nvim',
         },
-        cmd = 'Neogit',
+        opts = {
+            sections = {
+                recent = {
+                    folded = false,
+                },
+            },
+        },
         keys = {
             { '<leader>tg', '<cmd>Neogit<CR>',      desc = 'Open Neogit' },
             { '<leader>tl', '<cmd>Neogit log<CR>',  desc = 'Open Neogit log' },
