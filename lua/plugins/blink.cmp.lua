@@ -9,7 +9,7 @@ end
 return {
     'saghen/blink.cmp',
     version = '1.*',
-    event = 'InsertEnter',
+    event = {'InsertEnter', 'CmdlineEnter'},
     opts = {
         keymap = {
             -- see: https://cmp.saghen.dev/configuration/keymap.html#presets
