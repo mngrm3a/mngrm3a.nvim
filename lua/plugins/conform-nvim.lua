@@ -3,7 +3,7 @@ return {
     event = { 'BufReadPre', 'BufNewFile' },
     opts = {
         default_format_opts = {
-            lsp_format = 'prefer',
+            lsp_format = 'fallback',
             timeout_ms = 500,
         },
         formatters_by_ft = {
@@ -13,13 +13,13 @@ return {
             javascriptreact = { "biome", "biome-organize-imports" },
             typescript = { "biome", "biome-organize-imports" },
             typescriptreact = { "biome", "biome-organize-imports" },
-            json = { 'prettier' },
-            css = { 'prettier' },
-            html = { 'prettier' },
+            json = { "biome", "prettier", stop_after_first = true },
+            css = { "biome", "prettier", stop_after_first = true },
+            html = { "biome", "prettier", stop_after_first = true },
         },
         format_on_save = {
             timeout_ms = 500,
-            lsp_format = 'prefer',
+            lsp_format = 'fallback',
         },
     },
     keys = {
