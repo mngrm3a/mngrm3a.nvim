@@ -1,8 +1,4 @@
 return {
-    {
-        'projekt0n/github-nvim-theme',
-    },
-    {
-        'mofiqul/vscode.nvim',
-    }
+    { 'projekt0n/github-nvim-theme', },
+    { 'mofiqul/vscode.nvim', }
 }
