@@ -68,7 +68,10 @@ return {
                     { desc = 'Blame current line' })
                 map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Toggle line blame' })
                 map('n', '<leader>gt', gitsigns.toggle_signs, { desc = 'Toggle Git signs' })
-                map('n', '<leader>gh', function() vim.cmd('DiffviewFileHistory %') end, { desc = 'Show file history' })
+                map('n', '<leader>gh', function()
+                    vim.cmd('DiffviewFileHistory %')
+                    vim.cmd('DiffviewToggleFiles')
+                end, { desc = 'Show file history' })
 
                 -- Text object
                 map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Hunk text object' })
