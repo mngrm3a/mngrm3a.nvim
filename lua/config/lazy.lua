@@ -116,22 +116,25 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-local theme = require('config.theme')
+-- local theme = require('config.theme')
 
 -- Setup lazy.nvim
 require('lazy').setup({
     spec = {
         { import = 'plugins' },
     },
-    install = { colorscheme = { theme.vim() } },
+    install = { colorscheme = { 'retrobox' } },
+    -- install = { colorscheme = { theme.vim() } },
     checker = { enabled = true },
 })
 
+vim.cmd.colorscheme('retrobox')
+
 -- set the theme
-vim.api.nvim_create_autocmd('OptionSet', {
-    pattern = 'background',
-    callback = function()
-        vim.cmd.colorscheme(theme.vim())
-    end
-})
-vim.cmd.colorscheme(theme.vim())
+-- vim.api.nvim_create_autocmd('OptionSet', {
+--     pattern = 'background',
+--     callback = function()
+--         vim.cmd.colorscheme(theme.vim())
+--     end
+-- })
+-- vim.cmd.colorscheme(theme.vim())
