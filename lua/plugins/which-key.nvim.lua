@@ -8,6 +8,7 @@ return {
             { '<leader>f', group = 'Find' },
             { '<leader>g', group = 'Git' },
             { '<leader>l', group = 'LSP' },
+            { '<leader>d', group = 'Debug' },
             { '<leader>§', group = 'Vim' },
             { '<C-t>',     group = 'Tabs' },
         },
