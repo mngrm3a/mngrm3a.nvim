@@ -10,6 +10,7 @@ return {
             'go',
             'lua',
             'python',
+            'typescript',
 
             'vim',
             'vimdoc',
