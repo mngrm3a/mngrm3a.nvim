@@ -8,16 +8,18 @@ vim.api.nvim_create_autocmd('LspAttach', {
             vim.keymap.set(mode, l, r, opts)
         end
 
-        map('n', '<leader>ld', vim.lsp.buf.definition, 'Go to definition')
-        map('n', '<leader>lD', vim.lsp.buf.declaration, 'Go to declaration')
-        map('n', '<leader>lt', vim.lsp.buf.type_definition, 'Go to type definition')
-        map('n', '<leader>li', vim.lsp.buf.implementation, 'Go to implementation')
-        map('n', '<leader>lr', vim.lsp.buf.references, 'List references')
+        local telescope = require('telescope.builtin')
+        map('n', '<leader>lt', telescope.lsp_definitions, 'Definitions')
+        map('n', '<leader>lT', telescope.lsp_type_definitions, 'Type definitions')
+        map('n', '<leader>li', telescope.lsp_implementations, 'Implementations')
+        map('n', '<leader>lc', telescope.lsp_incoming_calls, 'Incoming calls')
+        map('n', '<leader>lC', telescope.lsp_outgoing_calls, 'Outgoing calls')
+        map('n', '<leader>lr', telescope.lsp_references, 'References')
+        map('n', '<leader>ld', vim.diagnostic.open_float, 'Diagnostics')
+        map('n', '<leader>lD', telescope.diagnostics, 'Diagnostics (workspace)')
         map('n', '<leader>ln', vim.lsp.buf.rename, 'Rename symbol')
         map('n', '<leader>la', vim.lsp.buf.code_action, 'Code actions')
         map('n', '<leader>ls', vim.lsp.buf.signature_help, 'Signature help')
-        map('n', '<leader>le', vim.diagnostic.open_float, 'Show diagnostics')
-        map('n', '<leader>lq', vim.diagnostic.setloclist, 'Diagnostics to loclist')
 
         -- Enable document highlighting if supported (using object-oriented method syntax)
         if client:supports_method('textDocument/documentHighlight', ev.buf) then
@@ -64,7 +66,7 @@ return {
                 'html',
                 'ts_ls',
                 'cssls',
-                -- 'tailwindcss',
+                'tailwindcss',
             })
         end,
     },
