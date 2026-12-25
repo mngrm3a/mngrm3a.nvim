@@ -6,7 +6,6 @@ local function dap_status()
 
     local session = dap.session()
     if session then
-        local req_type = session.config and session.config.request or "active"
         return string.format(" %s (%sed) %s",
             string.upper(session.config.type),
             session.config.request,
