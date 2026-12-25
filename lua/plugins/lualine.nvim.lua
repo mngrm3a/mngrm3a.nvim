@@ -7,7 +7,7 @@ local function dap_status()
 
     local session = dap.session()
     if session then
-        return string.format(' %s (%sed) %s',
+        return string.format(' %s (%s) %s',
             string.upper(session.config.type),
             session.config.request,
             session.stopped_thread_id and 'paused' or '')
@@ -22,10 +22,10 @@ return {
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     opts = {
         options = {
-            theme = 'gruvbox-material'
+            theme = 'gruvbox-material',
             -- theme = function()
             --     return require('config.theme').lualine()
-            -- end
+            -- end,
         },
         sections = {
             lualine_a = { 'mode' },
@@ -33,7 +33,7 @@ return {
             lualine_c = { dap_status, 'filename' },
             lualine_x = { 'searchcount', 'selectioncount', 'diagnostics' },
             lualine_y = { 'lsp_status', 'filetype', 'encoding', 'fileformat' },
-            lualine_z = { 'location', 'progress' }
+            lualine_z = { 'location', 'progress' },
         },
         inactive_sections = {
             lualine_a = {},
@@ -41,11 +41,11 @@ return {
             lualine_c = { 'filename' },
             lualine_x = { 'location' },
             lualine_y = {},
-            lualine_z = {}
+            lualine_z = {},
         },
         tabline = {
             lualine_a = { 'buffers' },
-            lualine_z = { 'tabs' }
+            lualine_z = { 'tabs' },
         },
-    }
+    },
 }

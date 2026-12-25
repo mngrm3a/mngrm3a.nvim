@@ -32,47 +32,33 @@ return {
                     },
                     virtual_text = {
                         enabled = true,
-                        position = 'inline'
-                    }
+                        position = 'inline',
+                    },
                 },
-                ---@param _ table
-                ---@param keys table?
-                ---@return table
-                keys = function(_, keys)
-                    local dapView = require('dap-view')
-                    local local_keys = {
-                        {
-                            '<leader>dv',
-                            dapView.toggle,
-                            mode = 'n',
-                            desc = 'Toggle view',
-                        },
-                        {
-                            '<leader>dw',
-                            function()
-                                local expression = vim.fn.input('Watch: ', get_identifier_under_cursor())
-                                if expression ~= '' then
-                                    dapView.add_expr(expression)
-                                end
-                            end,
-                            mode = 'n',
-                            desc = 'Add watch',
-                        },
-                    }
-
-                    local merged = vim.deepcopy(keys or {})
-                    return vim.list_extend(merged, local_keys)
-                end,
+                keys = {
+                    {
+                        '<leader>dv',
+                        function() require('dap-view').toggle() end,
+                        mode = 'n',
+                        desc = 'Toggle view',
+                    },
+                    {
+                        '<leader>dw',
+                        function()
+                            local expression = vim.fn.input('Watch: ', get_identifier_under_cursor())
+                            if expression ~= '' then
+                                require('dap-view').add_expr(expression)
+                            end
+                        end,
+                        mode = 'n',
+                        desc = 'Add watch',
+                    },
+                },
             },
         },
-        ---@param _ table
-        ---@param opts table
-        config = function(_, opts)
+        config = function()
             local dap = require('dap')
 
-            -------------------------------------------------------
-            -- Node + Deno: Microsoft JS Debug
-            -------------------------------------------------------
             dap.adapters['pwa-node'] = {
                 type = 'server',
                 host = 'localhost',
@@ -83,54 +69,44 @@ return {
                 },
             }
         end,
-        ---@param _ table
-        ---@param keys table?
-        ---@return table
-        keys = function(_, keys)
-            local dap = require('dap')
-            local local_keys = {
-                {
-                    '<leader>dc',
-                    dap.continue,
-                    desc = 'Continue',
-                },
-                {
-                    '<leader>ds',
-                    dap.step_over,
-                    desc = 'Step over',
-                },
-                {
-                    '<leader>di',
-                    dap.step_into,
-                    desc = 'Step into',
-                },
-                {
-                    '<leader>do',
-                    dap.step_out,
-                    desc = 'Step out',
-                },
-                {
-                    '<leader>db',
-                    dap.toggle_breakpoint,
-                    desc = 'Toggle breakpoint',
-                },
-                {
-                    '<leader>dB',
-                    function()
-                        dap.set_breakpoint(vim.fn.input('Condition: '))
-                    end,
-
-                    desc = 'Conditional breakpoint',
-                },
-                {
-                    '<leader>dt',
-                    dap.terminate,
-                    desc = 'Terminate',
-                },
-            }
-
-            local merged = vim.deepcopy(keys or {})
-            return vim.list_extend(merged, local_keys)
-        end,
+        keys = {
+            {
+                '<leader>dc',
+                function() require('dap').continue() end,
+                desc = 'Continue',
+            },
+            {
+                '<leader>ds',
+                function() require('dap').step_over() end,
+                desc = 'Step over',
+            },
+            {
+                '<leader>di',
+                function() require('dap').step_into() end,
+                desc = 'Step into',
+            },
+            {
+                '<leader>do',
+                function() require('dap').step_out() end,
+                desc = 'Step out',
+            },
+            {
+                '<leader>db',
+                function() require('dap').toggle_breakpoint() end,
+                desc = 'Toggle breakpoint',
+            },
+            {
+                '<leader>dB',
+                function()
+                    require('dap').set_breakpoint(vim.fn.input('Condition: '))
+                end,
+                desc = 'Conditional breakpoint',
+            },
+            {
+                '<leader>dt',
+                function() require('dap').terminate() end,
+                desc = 'Terminate',
+            },
+        },
     },
 }

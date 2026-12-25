@@ -78,10 +78,6 @@ return {
                 map('n', '<leader>gw', gitsigns.toggle_word_diff, { desc = 'Toggle diff' })
                 map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Toggle blame' })
                 map('n', '<leader>gt', gitsigns.toggle_signs, { desc = 'Toggle gutter' })
-                map('n', '<leader>gh', function()
-                    vim.cmd('DiffviewFileHistory %')
-                    vim.cmd('DiffviewToggleFiles')
-                end, { desc = 'File history' })
 
                 -- Text object
                 map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Hunk text object' })
@@ -94,15 +90,17 @@ return {
         opts = {
             view = {
                 merge_tool = {
-                    layout = 'diff3_mixed'
-                }
-            }
-        }
+                    layout = 'diff3_mixed',
+                },
+            },
+        },
+        keys = {
+            { '<leader>gh', '<cmd>DiffviewFileHistory %<CR><cmd>DiffviewToggleFiles<CR>', desc = 'File history' },
+        },
     },
     {
         'NeogitOrg/neogit',
         cmd = 'Neogit',
-        lazy = true,
         dependencies = {
             'sindrets/diffview.nvim',
             'nvim-telescope/telescope.nvim',

@@ -1,8 +1,7 @@
 return {
     'mbbill/undotree',
-    cmd = 'UndotreeShow',
-    opts = {},
+    cmd = 'UndotreeToggle',
     keys = {
-        { '<leader>tu', ':UndotreeShow<CR>', desc = 'Open undo tree' },
-    }
+        { '<leader>tu', '<cmd>UndotreeToggle<CR>', desc = 'Toggle undo tree' },
+    },
 }

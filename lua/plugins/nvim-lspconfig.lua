@@ -3,29 +3,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
         local client = vim.lsp.get_client_by_id(ev.data and ev.data.client_id or -1)
         if not client then return end
 
-        ---@param mode string|string[]
-        ---@param l string
-        ---@param r string|function
-        ---@param desc string
-        ---@return nil
-        local function map(mode, l, r, desc)
-            local opts = { buffer = ev.buf, silent = true, desc = desc }
-            vim.keymap.set(mode, l, r, opts)
-        end
-
-        local telescope = require('telescope.builtin')
-        map('n', '<leader>lt', telescope.lsp_definitions, 'Definitions')
-        map('n', '<leader>lT', telescope.lsp_type_definitions, 'Type definitions')
-        map('n', '<leader>li', telescope.lsp_implementations, 'Implementations')
-        map('n', '<leader>lc', telescope.lsp_incoming_calls, 'Incoming calls')
-        map('n', '<leader>lC', telescope.lsp_outgoing_calls, 'Outgoing calls')
-        map('n', '<leader>lr', telescope.lsp_references, 'References')
-        map('n', '<leader>ld', vim.diagnostic.open_float, 'Diagnostics')
-        map('n', '<leader>lD', telescope.diagnostics, 'Diagnostics (workspace)')
-        map('n', '<leader>ln', vim.lsp.buf.rename, 'Rename symbol')
-        map('n', '<leader>la', vim.lsp.buf.code_action, 'Code actions')
-        map('n', '<leader>ls', vim.lsp.buf.signature_help, 'Signature help')
-
         if client:supports_method('textDocument/documentHighlight', ev.buf) then
             local group = vim.api.nvim_create_augroup('lsp_highlight', { clear = false })
             vim.api.nvim_clear_autocmds({ buffer = ev.buf, group = group })
@@ -43,7 +20,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
         if client:supports_method('textDocument/codeLens', ev.buf) then
             vim.lsp.codelens.enable(true, { bufnr = ev.buf })
-            map('n', '<leader>ll', vim.lsp.codelens.run, 'Run CodeLens')
         end
     end,
 })
@@ -52,6 +28,9 @@ return {
     {
         'neovim/nvim-lspconfig',
         event = { 'BufReadPre', 'BufNewFile' },
+        dependencies = {
+            'nvim-telescope/telescope.nvim',
+        },
         config = function()
             vim.lsp.enable({
                 'bashls',
@@ -72,5 +51,19 @@ return {
                 'tailwindcss',
             })
         end,
+        keys = {
+            { '<leader>lt', function() require('telescope.builtin').lsp_definitions() end, desc = 'Definitions', silent = true },
+            { '<leader>lT', function() require('telescope.builtin').lsp_type_definitions() end, desc = 'Type definitions', silent = true },
+            { '<leader>li', function() require('telescope.builtin').lsp_implementations() end, desc = 'Implementations', silent = true },
+            { '<leader>lc', function() require('telescope.builtin').lsp_incoming_calls() end, desc = 'Incoming calls', silent = true },
+            { '<leader>lC', function() require('telescope.builtin').lsp_outgoing_calls() end, desc = 'Outgoing calls', silent = true },
+            { '<leader>lr', function() require('telescope.builtin').lsp_references() end, desc = 'References', silent = true },
+            { '<leader>ld', vim.diagnostic.open_float, desc = 'Diagnostics', silent = true },
+            { '<leader>lD', function() require('telescope.builtin').diagnostics() end, desc = 'Diagnostics (workspace)', silent = true },
+            { '<leader>ln', vim.lsp.buf.rename, desc = 'Rename symbol', silent = true },
+            { '<leader>la', vim.lsp.buf.code_action, desc = 'Code actions', silent = true },
+            { '<leader>ls', vim.lsp.buf.signature_help, desc = 'Signature help', silent = true },
+            { '<leader>ll', vim.lsp.codelens.run, desc = 'Run CodeLens', silent = true },
+        },
     },
 }

@@ -125,7 +125,10 @@ require('lazy').setup({
     },
     install = { colorscheme = { 'retrobox' } },
     -- install = { colorscheme = { theme.vim() } },
-    checker = { enabled = true },
+    checker = {
+        enabled = true,
+        frequency = 86400,
+    },
 })
 
 vim.cmd.colorscheme('retrobox')

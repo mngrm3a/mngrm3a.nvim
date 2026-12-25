@@ -26,9 +26,10 @@ return {
         {
             '<leader>lf',
             function()
-                require('conform').format({ async = true }, nil)
+                require('conform').format({ async = true })
             end,
-            desc = 'Format'
+            mode = { 'n', 'v' },
+            desc = 'Format',
         },
-    }
+    },
 }

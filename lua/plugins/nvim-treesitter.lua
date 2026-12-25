@@ -1,9 +1,9 @@
 return {
     'nvim-treesitter/nvim-treesitter',
-    event = { 'BufReadPost', 'BufNewFile' },
+    lazy = false,
     build = ':TSUpdate',
-    opts = {
-        ensure_installed = {
+    config = function()
+        require('nvim-treesitter').install({
             'bash',
             'nix',
 
@@ -20,12 +20,9 @@ return {
             'json',
             'yaml',
             'toml',
-        },
-        auto_install = true,
-    },
-    config = function(_, opts)
-        require('nvim-treesitter').setup(opts)
+        })
 
+        -- enable highlighting
         vim.api.nvim_create_autocmd('FileType', {
             callback = function(args)
                 pcall(vim.treesitter.start, args.buf)
