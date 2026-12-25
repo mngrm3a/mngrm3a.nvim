@@ -40,7 +40,7 @@ return {
                         '<leader>dv',
                         function() require('dap-view').toggle() end,
                         mode = 'n',
-                        desc = 'Toggle view',
+                        desc = 'View',
                     },
                     {
                         '<leader>dw',
@@ -51,7 +51,7 @@ return {
                             end
                         end,
                         mode = 'n',
-                        desc = 'Add watch',
+                        desc = 'Watch',
                     },
                 },
             },
@@ -93,14 +93,14 @@ return {
             {
                 '<leader>db',
                 function() require('dap').toggle_breakpoint() end,
-                desc = 'Toggle breakpoint',
+                desc = 'Breakpoint',
             },
             {
                 '<leader>dB',
                 function()
                     require('dap').set_breakpoint(vim.fn.input('Condition: '))
                 end,
-                desc = 'Conditional breakpoint',
+                desc = 'Breakpoint (conditional)',
             },
             {
                 '<leader>dt',

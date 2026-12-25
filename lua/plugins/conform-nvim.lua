@@ -24,7 +24,7 @@ return {
     },
     keys = {
         {
-            '<leader>lf',
+            'grf',
             function()
                 require('conform').format({ async = true })
             end,

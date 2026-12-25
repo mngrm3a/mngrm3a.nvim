@@ -55,32 +55,31 @@ return {
                     vim.keymap.set(mode, l, r, opts)
                 end
 
-                map('n', ']c', next_hunk_or_change, { desc = 'Next hunk' })
-                map('n', '[c', prev_hunk_or_change, { desc = 'Previous hunk' })
-                map('n', '<leader>gs', gitsigns.stage_hunk, { desc = 'Stage hunk' })
+                map('n', ']c', next_hunk_or_change, { desc = 'Next' })
+                map('n', '[c', prev_hunk_or_change, { desc = 'Previous' })
+                map('n', '<leader>gs', gitsigns.stage_hunk, { desc = 'Stage' })
                 map('v', '<leader>gs',
                     function() gitsigns.stage_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end,
-                    { desc = 'Stage hunk' })
+                    { desc = 'Stage' })
 
-                map('n', '<leader>gr', gitsigns.reset_hunk, { desc = 'Reset hunk' })
+                map('n', '<leader>gr', gitsigns.reset_hunk, { desc = 'Reset' })
                 map('v', '<leader>gr',
                     function() gitsigns.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end,
-                    { desc = 'Reset hunk' })
+                    { desc = 'Reset' })
 
-                map('n', '<leader>gp', gitsigns.preview_hunk, { desc = 'Preview hunk' })
-                map('n', '<leader>gP', gitsigns.preview_hunk_inline, { desc = 'Preview hunk (inline)' })
-                map('n', '<leader>gS', gitsigns.stage_buffer, { desc = 'Stage buffer' })
-                map('n', '<leader>gR', gitsigns.reset_buffer, { desc = 'Reset buffer' })
+                map('n', '<leader>gp', gitsigns.preview_hunk, { desc = 'Preview' })
+                map('n', '<leader>gP', gitsigns.preview_hunk_inline, { desc = 'Preview (inline)' })
+                map('n', '<leader>gS', gitsigns.stage_buffer, { desc = 'Stage (buffer)' })
+                map('n', '<leader>gR', gitsigns.reset_buffer, { desc = 'Reset (buffer)' })
                 map('n', '<leader>gc', mk_show_changes(false), { desc = 'Changes (buffer)' })
                 map('n', '<leader>gC', mk_show_changes(true), { desc = 'Changes (workspace)' })
                 map('n', '<leader>gb', function() gitsigns.blame_line { full = true } end,
                     { desc = 'Blame' })
-                map('n', '<leader>gw', gitsigns.toggle_word_diff, { desc = 'Toggle diff' })
-                map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Toggle blame' })
-                map('n', '<leader>gt', gitsigns.toggle_signs, { desc = 'Toggle gutter' })
+                map('n', '<leader>gB', gitsigns.toggle_current_line_blame, { desc = 'Blame (inline)' })
+                map('n', '<leader>gd', gitsigns.toggle_word_diff, { desc = 'Diff (inline)' })
 
                 -- Text object
-                map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Hunk text object' })
+                map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'Hunk object' })
             end
         }
     },
@@ -95,7 +94,8 @@ return {
             },
         },
         keys = {
-            { '<leader>gh', '<cmd>DiffviewFileHistory %<CR><cmd>DiffviewToggleFiles<CR>', desc = 'File history' },
+            { '<leader>gD', '<cmd>DiffviewOpen %<CR><cmd>DiffviewToggleFiles<CR>',        desc = 'Diff' },
+            { '<leader>gh', '<cmd>DiffviewFileHistory %<CR><cmd>DiffviewToggleFiles<CR>', desc = 'History' },
         },
     },
     {
@@ -113,9 +113,9 @@ return {
             },
         },
         keys = {
-            { '<leader>tg', '<cmd>Neogit<CR>',      desc = 'Open Neogit' },
-            { '<leader>tl', '<cmd>Neogit log<CR>',  desc = 'Open Neogit log' },
-            { '<leader>td', '<cmd>Neogit diff<CR>', desc = 'Open Neogit diff' },
+            { '<leader>tg', '<cmd>Neogit<CR>',      desc = 'Neogit' },
+            { '<leader>tl', '<cmd>Neogit log<CR>',  desc = 'Neogit (log)' },
+            { '<leader>td', '<cmd>Neogit diff<CR>', desc = 'Neogit (diff)' },
         }
     }
 }

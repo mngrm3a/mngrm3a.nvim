@@ -19,7 +19,7 @@ return {
         end, { nargs = 1 })
     end,
     keys = {
-        { '<leader>tf', '<cmd>Oil<CR>', desc = 'Open Oil at current directory' },
+        { '<leader>tf', '<cmd>Oil<CR>', desc = 'Oil' },
         {
             '<leader>tF',
             function()
@@ -29,7 +29,7 @@ return {
                     end
                 end)
             end,
-            desc = 'Open Oil via zoxide',
+            desc = 'Oil (zoxide)',
         },
     },
 }
