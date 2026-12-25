@@ -12,15 +12,25 @@
       system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
+        inputs = with pkgs; [ lua-language-server ];
+        nvimLocal = pkgs.writeShellApplication {
+          name = "nvim-local";
+          runtimeInputs = inputs;
+          text = ''
+            exec nvim "$@"
+          '';
+        };
       in
       {
-        devShells.default =
-          with pkgs;
-          mkShell {
-            buildInputs = [
-              lua-language-server
-            ];
-          };
+        devShells.default = pkgs.mkShell {
+          name = "mngrm3a.nvim";
+          buildInputs = inputs;
+        };
+
+        apps.default = {
+          type = "app";
+          program = "${nvimLocal}/bin/nvim-local";
+        };
       }
     );
 }
