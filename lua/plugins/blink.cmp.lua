@@ -1,7 +1,9 @@
+---@return nil
 local function select_prev_candidate()
     require('blink.cmp').select_prev({ auto_insert = false, on_ghost_text = false })
 end
 
+---@return nil
 local function select_next_candidate()
     require('blink.cmp').select_next({ auto_insert = false, on_ghost_text = false })
 end

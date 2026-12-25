@@ -40,7 +40,7 @@ return {
                 desc = 'Diagnostic (workspace)'
             },
             { '<leader>fD', telescope.diagnostics,     desc = 'Diagnostic (workspace)' },
-            { '<leader>ft', ":TodoTelescope<CR>",      desc = 'Todo' },
+            { '<leader>ft', ':TodoTelescope<CR>',      desc = 'Todo' },
 
             -- vim
             { '<leader>§r', telescope.registers,       desc = 'Registers' },

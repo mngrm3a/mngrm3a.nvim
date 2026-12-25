@@ -1,18 +1,19 @@
+---@return string
 local function dap_status()
-    local ok, dap = pcall(require, "dap")
+    local ok, dap = pcall(require, 'dap')
     if not ok then
-        return ""
+        return ''
     end
 
     local session = dap.session()
     if session then
-        return string.format(" %s (%sed) %s",
+        return string.format(' %s (%sed) %s',
             string.upper(session.config.type),
             session.config.request,
-            session.stopped_thread_id and "paused" or "")
+            session.stopped_thread_id and 'paused' or '')
     end
 
-    return ""
+    return ''
 end
 
 return {

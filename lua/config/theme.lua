@@ -11,10 +11,12 @@ local palette = {
 
 local M = {}
 
+---@return string
 function M.vim()
     return palette.vim[vim.o.background]
 end
 
+---@return string
 function M.lualine()
     return palette.lualine[vim.o.background]
 end

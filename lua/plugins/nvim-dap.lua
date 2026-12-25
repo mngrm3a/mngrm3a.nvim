@@ -1,9 +1,10 @@
+---@return string?
 local function get_identifier_under_cursor()
     local node = vim.treesitter.get_node()
     if not node then return nil end
 
     local node_type = node:type()
-    if node_type == "identifier" or node_type == "property_identifier" then
+    if node_type == 'identifier' or node_type == 'property_identifier' then
         return vim.treesitter.get_node_text(node, 0)
     end
 
@@ -12,47 +13,50 @@ end
 
 return {
     {
-        "mfussenegger/nvim-dap",
+        'mfussenegger/nvim-dap',
         dependencies = {
             {
-                "igorlfs/nvim-dap-view",
+                'igorlfs/nvim-dap-view',
                 opts = {
                     auto_toggle = true,
                     winbar = {
                         show = true,
                         sections = {
-                            "watches",
-                            "scopes",
-                            "exceptions",
-                            "breakpoints",
-                            "threads",
-                            "repl",
+                            'watches',
+                            'scopes',
+                            'exceptions',
+                            'breakpoints',
+                            'threads',
+                            'repl',
                         },
                     },
                     virtual_text = {
                         enabled = true,
-                        position = "inline"
+                        position = 'inline'
                     }
                 },
+                ---@param _ table
+                ---@param keys table?
+                ---@return table
                 keys = function(_, keys)
-                    local dapView = require("dap-view")
+                    local dapView = require('dap-view')
                     local local_keys = {
                         {
-                            "<leader>dv",
+                            '<leader>dv',
                             dapView.toggle,
-                            mode = "n",
-                            desc = "Toggle view",
+                            mode = 'n',
+                            desc = 'Toggle view',
                         },
                         {
-                            "<leader>dw",
+                            '<leader>dw',
                             function()
-                                local expression = vim.fn.input("Watch: ", get_identifier_under_cursor())
-                                if expression ~= "" then
+                                local expression = vim.fn.input('Watch: ', get_identifier_under_cursor())
+                                if expression ~= '' then
                                     dapView.add_expr(expression)
                                 end
                             end,
-                            mode = "n",
-                            desc = "Add watch",
+                            mode = 'n',
+                            desc = 'Add watch',
                         },
                     }
 
@@ -61,64 +65,67 @@ return {
                 end,
             },
         },
-
+        ---@param _ table
+        ---@param opts table
         config = function(_, opts)
-            local dap = require("dap")
+            local dap = require('dap')
 
             -------------------------------------------------------
             -- Node + Deno: Microsoft JS Debug
             -------------------------------------------------------
-            dap.adapters["pwa-node"] = {
-                type = "server",
-                host = "localhost",
-                port = "${port}",
+            dap.adapters['pwa-node'] = {
+                type = 'server',
+                host = 'localhost',
+                port = '${port}',
                 executable = {
-                    command = "js-debug",
-                    args = { "${port}" },
+                    command = 'js-debug',
+                    args = { '${port}' },
                 },
             }
         end,
-
+        ---@param _ table
+        ---@param keys table?
+        ---@return table
         keys = function(_, keys)
-            local dap = require("dap")
+            local dap = require('dap')
             local local_keys = {
                 {
-                    "<leader>dc",
+                    '<leader>dc',
                     dap.continue,
-                    desc = "Continue",
+                    desc = 'Continue',
                 },
                 {
-                    "<leader>ds",
+                    '<leader>ds',
                     dap.step_over,
-                    desc = "Step over",
+                    desc = 'Step over',
                 },
                 {
-                    "<leader>di",
+                    '<leader>di',
                     dap.step_into,
-                    desc = "Step into",
+                    desc = 'Step into',
                 },
                 {
-                    "<leader>do",
+                    '<leader>do',
                     dap.step_out,
-                    desc = "Step out",
+                    desc = 'Step out',
                 },
                 {
-                    "<leader>db",
+                    '<leader>db',
                     dap.toggle_breakpoint,
-                    desc = "Toggle breakpoint",
+                    desc = 'Toggle breakpoint',
                 },
                 {
-                    "<leader>dB",
+                    '<leader>dB',
                     function()
-                        dap.set_breakpoint(vim.fn.input("Condition: "))
+                        dap.set_breakpoint(vim.fn.input('Condition: '))
                     end,
 
-                    desc = "Conditional breakpoint",
+                    desc = 'Conditional breakpoint',
                 },
                 {
-                    "<leader>dt",
+                    '<leader>dt',
                     dap.terminate,
-                    desc = "Terminate",
+                    desc = 'Terminate',
                 },
             }
 
